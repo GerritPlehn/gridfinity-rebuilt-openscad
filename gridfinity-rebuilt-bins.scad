@@ -81,6 +81,8 @@ c_chamfer = 0.5; // .1
 style_tab = 1; //[0:Full,1:Auto,2:Left,3:Center,4:Right,5:None]
 // which divisions have tabs
 place_tab = 0; // [0:Everywhere-Normal,1:Top-Left Division]
+// which side of the bin the tab is on
+tab_side = 0; // [0:Front,1:Back,2:Left,3:Right]
 // scoop weight percentage. 0 disables scoop, 1 is regular scoop. Any real number will scale the scoop.
 scoop = 1; //[0:0.1:1]
 
@@ -136,7 +138,8 @@ bin_render(bin1) {
                 cgs(height=depth),
                 style_tab,
                 place_tab != 0,
-                scoop
+                scoop,
+                tab_side
             );
         }
     }
