@@ -175,8 +175,12 @@ module _compartment_scoop(size_mm, scoop_percent) {
  * @param tab_top_left_only If the tab will only be on the top left compartment.
  *        Only false is supported when `grid_element_current` is not available.
  * @param scoop 0.0-1.0 How much of a scoop should be present.
+ * @param tab_side Which side of the bin the tab is placed on.
+ *        [0:Front,1:Back,2:Left,3:Right]
+ *        Left/Right are relative to the bin when viewed from the front.
  */
-module cut_compartment_auto(size_mm, style_tab=5, tab_top_left_only=false, scoop_percent=0) {
+module cut_compartment_auto(size_mm, style_tab=5, tab_top_left_only=false, scoop_percent=0, tab_side=0) {
+    assert(is_num(tab_side) && tab_side >= 0 && tab_side <= 3);
 
     // Lambda so `grid_element_current()` is only called when needed.
     // It can throw!
@@ -188,7 +192,8 @@ module cut_compartment_auto(size_mm, style_tab=5, tab_top_left_only=false, scoop
     has_tab = style_tab != 5 && (!tab_top_left_only || is_top_left());
     tab_width = !has_tab ? 0
         : style_tab == 0 ? max(size_mm) : TAB_WIDTH_NOMINAL;
-    tab_angle = has_tab ? get_tab_angle(style_tab) : 0;
+    side_offset = [0, 180, 90, -90][tab_side];
+    tab_angle = has_tab ? get_tab_angle(style_tab) + side_offset : 0;
 
     compartment_cutter(size_mm, scoop_percent, tab_width, tab_angle);
 }
